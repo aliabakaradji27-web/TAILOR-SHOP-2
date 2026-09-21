@@ -1,0 +1,6 @@
+{
+  "name": "Tailor Shop",
+  "description": "Global Sidra marketplace for tailoring, goods, and property listings",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

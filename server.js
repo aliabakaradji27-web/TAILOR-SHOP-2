@@ -1,8 +1,12 @@
 const express = require("express");
 const bodyParser = require("body-parser");
+const path = require("path");
+
 const app = express();
+const PORT = 3000;
 
 app.use(bodyParser.json());
+app.use(express.static(__dirname));
 
 app.post("/buy", (req, res) => {
   const { phone, network, amount } = req.body;
@@ -16,6 +20,10 @@ app.post("/buy", (req, res) => {
   });
 });
 
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on http://0.0.0.0:${PORT}`);
 });
